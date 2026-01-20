@@ -1,0 +1,17 @@
+@startuml
+package Widgets {
+  component MyApp
+  component HomePage
+  component ProductList
+  component ProductItem
+  component ProductDetails
+  component CartPage
+  component CheckoutPage
+}
+MyApp --> HomePage
+HomePage --> ProductList
+ProductList --> ProductItem
+ProductItem --> ProductDetails
+HomePage --> CartPage
+CartPage --> CheckoutPage
+@enduml

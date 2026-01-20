@@ -1,0 +1,35 @@
+@startuml
+entity User {
+  *id
+  --
+  email
+  name
+}
+entity Product {
+  *id
+  --
+  name
+  price
+}
+entity Category {
+  *id
+  --
+  name
+}
+entity Order {
+  *id
+  --
+  orderNumber
+  total
+}
+entity OrderItem {
+  *id
+  --
+  quantity
+  unitPrice
+}
+User ||--o{ Order
+Order ||--|{ OrderItem
+Product ||--o{ OrderItem
+Product }o--|| Category
+@enduml

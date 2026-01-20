@@ -1,0 +1,15 @@
+@startuml
+package "Components" {
+  component "FlutterApp" as App
+  component "ProductService" as PS
+  component "AuthService" as AS
+  component "PaymentGateway" as PG
+  component "InventoryService" as IS
+  component "API (REST)" as API
+}
+App --> API
+API --> PS
+API --> AS
+API --> PG
+PS --> IS
+@enduml

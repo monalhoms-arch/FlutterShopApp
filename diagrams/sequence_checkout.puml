@@ -1,0 +1,24 @@
+@startuml
+actor Customer
+participant "MobileApp" as App
+participant "ShoppingCart" as Cart
+participant "OrderService" as Order
+participant "PaymentGateway" as Payment
+participant "InventoryService" as Inventory
+participant "ShipmentService" as Shipment
+
+Customer -> App: start checkout
+App -> Cart: getItems()
+Cart -> Order: createOrder(items)
+Order -> Inventory: reserve(items)
+Inventory --> Order: reserved
+Order -> Payment: charge(amount)
+Payment --> Order: paymentResult
+alt payment success
+  Order -> Shipment: createShipment(order)
+  Shipment --> Order: tracking
+  Order -> Customer: notifyConfirmed
+else payment failed
+  Order -> Customer: notifyFailed
+end
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+[*] --> Created
+Created --> Paid : paymentSuccess
+Created --> Cancelled : cancel
+Paid --> Packed : pack
+Packed --> Shipped : ship
+Shipped --> Delivered : deliver
+Paid --> Cancelled : refund
+Cancelled --> [*]
+Delivered --> [*]
+@enduml

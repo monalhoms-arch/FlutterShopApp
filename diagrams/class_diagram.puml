@@ -1,0 +1,129 @@
+@startuml
+' Class diagram for E-Commerce Store
+
+class User {
+  +id: UUID
+  +email: String
+  +passwordHash: String
+  +createdAt: DateTime
+  +login(): boolean
+  +logout(): void
+}
+
+class Customer {
+  +name: String
+  +phone: String
+  +register(): void
+  +placeOrder(): Order
+}
+
+class Admin {
+  +role: String
+  +manageProduct(): void
+}
+
+class Address {
+  +id: UUID
+  +street: String
+  +city: String
+  +state: String
+  +zip: String
+}
+
+class Category {
+  +id: UUID
+  +name: String
+}
+
+class Product {
+  +id: UUID
+  +name: String
+  +description: String
+  +price: Decimal
+  +sku: String
+  +addStock(qty: int): void
+}
+
+class Inventory {
+  +productId: UUID
+  +quantity: int
+  +reserve(qty: int): boolean
+}
+
+class Review {
+  +id: UUID
+  +rating: int
+  +comment: String
+  +createdAt: DateTime
+}
+
+class ShoppingCart {
+  +id: UUID
+  +createdAt: DateTime
+  +addItem(productId: UUID, qty: int): void
+}
+
+class CartItem {
+  +productId: UUID
+  +quantity: int
+}
+
+class Order {
+  +id: UUID
+  +orderNumber: String
+  +status: String
+  +totalAmount: Decimal
+  +place(): void
+}
+
+class OrderItem {
+  +productId: UUID
+  +quantity: int
+  +unitPrice: Decimal
+}
+
+class Payment {
+  +id: UUID
+  +method: String
+  +amount: Decimal
+  +status: String
+  +pay(): boolean
+}
+
+class Shipment {
+  +id: UUID
+  +carrier: String
+  +trackingNumber: String
+  +status: String
+}
+
+class Coupon {
+  +code: String
+  +discountPercent: int
+  +expiresAt: DateTime
+}
+
+' Inheritance
+User <|-- Customer
+User <|-- Admin
+
+' Associations & multiplicities
+Customer "1" o-- "0..*" Address : has
+Category "1" <|-- "0..*" Product : contains
+Product "1" <-- "0..*" Review : writtenBy
+Product "1" o-- "1" Inventory : manages
+
+ShoppingCart "1" *-- "0..*" CartItem : contains
+CartItem --> "1" Product
+
+Customer "1" *-- "0..*" Order : places
+Order "1" *-- "1..*" OrderItem : includes
+OrderItem --> "1" Product
+
+Order "1" ..> "0..1" Payment : uses
+Order "1" ..> "0..1" Shipment : shippedBy
+Order "1" ..> "0..1" Coupon : applied
+
+' Notes: methods and fields are illustrative; adapt to project needs
+
+@enduml

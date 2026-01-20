@@ -1,0 +1,19 @@
+@startuml
+start
+:Browse products;
+if (Add to cart?) then (yes)
+  :Add item to cart;
+endif
+:View cart;
+if (Proceed to checkout?) then (yes)
+  :Enter shipping address;
+  :Choose payment method;
+  :Process payment;
+  if (Payment success?) then (yes)
+    :Show confirmation;
+  else (no)
+    :Show payment error;
+  endif
+endif
+stop
+@enduml

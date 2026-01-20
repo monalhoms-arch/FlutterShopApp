@@ -1,0 +1,13 @@
+@startuml
+package "app" {
+  package ui
+  package services
+  package models
+}
+package "data" {
+  database "DB" as DB
+}
+ui --> services
+services --> DB
+models .. DB
+@enduml
